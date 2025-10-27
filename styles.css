@@ -1,0 +1,54 @@
+/* Este CSS solo contiene las clases dinámicas que Tailwind no maneja por defecto en modo claro/oscuro */
+
+/* Clases de Mensaje */
+.mensaje.ok {
+    background-color: theme('colors.mensaje-ok');
+    color: #006400;
+}
+
+.mensaje.error {
+    background-color: theme('colors.mensaje-error');
+    color: #a80000;
+}
+
+/* Clase para Disponible en Rojo (Sobreescribe el fondo normal de Tailwind) */
+.disponible.rojo {
+    background-color: theme('colors.rojo-disponible') !important; /* Fondo rojo claro */
+    color: #a80000; /* Texto rojo oscuro */
+    border-bottom-color: #a80000; /* Borde inferior también en rojo */
+}
+
+/* Modo Oscuro para la tarjeta disponible en rojo */
+.dark .disponible.rojo {
+    background-color: rgba(168, 0, 0, 0.4) !important; /* Rojo oscuro semitransparente */
+    color: #ff9999;
+    border-bottom-color: #ff9999;
+}
+/* Este CSS solo contiene las clases dinámicas que Tailwind no maneja por defecto en modo claro/oscuro */
+
+/* Clases de Mensaje */
+.mensaje.ok {
+    background-color: theme('colors.mensaje-ok');
+    color: #006400;
+}
+
+.mensaje.error {
+    background-color: theme('colors.mensaje-error');
+    color: #a80000;
+}
+
+/* Clase para Disponible en Rojo */
+.disponible.rojo {
+    background-color: theme('colors.rojo-disponible') !important;
+    color: #a80000;
+    border-bottom-color: #a80000;
+}
+
+/* Modo Oscuro para la tarjeta disponible en rojo */
+.dark .disponible.rojo {
+    background-color: rgba(168, 0, 0, 0.4) !important;
+    color: #ff9999;
+    border-bottom-color: #ff9999;
+}
+
+/* ELIMINAR O COMENTAR el bloque de gasto-item, botones-gasto, btn-eliminar y btn-editar, ya que serán inyectados directamente en JS */

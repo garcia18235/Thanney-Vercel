@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Presupuesto Mensual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css"> <script>
+        tailwind.config = {
+            darkMode: 'class', // Habilitar dark mode basado en la clase 'dark' en el <html>
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1858f8',
+                        'primary-green': '#00a13f',
+                        'card-presupuesto': '#d9fce1',
+                        'card-gastos': '#ffe2e2',
+                        'card-disponible': '#dfeaff',
+                        'mensaje-ok': '#d6f5d6',
+                        'mensaje-error': '#ffdede',
+                        'rojo-disponible': '#ffbdbd',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500">
+    <header class="bg-primary-blue dark:bg-sky-800 text-white text-center py-4 text-2xl font-extrabold shadow-lg">
+        Control de Presupuesto Mensual 💵
+    </header>
+
+    <div class="container max-w-xl mx-auto mt-8 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-2xl transition-colors duration-500">
+        
+        <div class="flex justify-end mb-4">
+             <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300 shadow-md">
+                <span id="theme-icon">☀️</span> </button>
+        </div>
+
+        <h2 class="text-xl font-bold mb-4 text-primary-blue dark:text-sky-400 border-b pb-2 border-gray-200 dark:border-gray-700">Datos del mes</h2>
+        
+        <div class="space-y-3">
+            <label for="mes" class="block text-sm font-semibold">Mes</label>
+            <input type="text" id="mes" placeholder="Ej. Octubre" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-blue dark:focus:ring-sky-400 dark:bg-gray-700 dark:text-white transition duration-200">
+            
+            <label for="presupuesto" class="block text-sm font-semibold pt-2">Presupuesto (Ingreso total)</label>
+            <input type="number" id="presupuesto" placeholder="Ej. 50000" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-blue dark:focus:ring-sky-400 dark:bg-gray-700 dark:text-white transition duration-200">
+            
+            <button onclick="guardarConfiguracion()" class="w-full py-3 bg-primary-green hover:bg-green-600 text-white font-bold rounded-lg transition duration-200 shadow-md">
+                Guardar configuración ✨
+            </button>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 space-y-3">
+            <h2 class="text-xl font-bold mb-4 text-primary-blue dark:text-sky-400 border-b pb-2 border-gray-200 dark:border-gray-700">Registrar Gasto</h2>
+            
+            <label for="nombreGasto" class="block text-sm font-semibold">Nombre del gasto</label>
+            <input type="text" id="nombreGasto" placeholder="Ej. Comida" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-blue dark:focus:ring-sky-400 dark:bg-gray-700 dark:text-white transition duration-200">
+            
+            <label for="montoGasto" class="block text-sm font-semibold pt-2">Monto del gasto</label>
+            <input type="number" id="montoGasto" placeholder="Ej. 1000" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-blue dark:focus:ring-sky-400 dark:bg-gray-700 dark:text-white transition duration-200">
+            
+            <label for="fechaGasto" class="block text-sm font-semibold pt-2">Fecha del gasto</label>
+            <input type="date" id="fechaGasto" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-blue dark:focus:ring-sky-400 dark:bg-gray-700 dark:text-white transition duration-200">
+            
+            <button onclick="agregarGasto()" class="w-full py-3 bg-primary-blue dark:bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-lg transition duration-200 shadow-md">
+                Agregar Gasto ➕
+            </button>
+        </div>
+        
+        <div id="mensaje" class="hidden text-center mt-4 p-3 font-semibold rounded-lg"></div>
+
+        <h2 class="text-xl font-bold mt-8 mb-4 text-primary-blue dark:text-sky-400 border-b pb-2 border-gray-200 dark:border-gray-700">Resumen Financiero</h2>
+        <div class="grid grid-cols-3 gap-3 text-center">
+            
+            <div class="card bg-card-presupuesto dark:bg-green-900/50 p-4 rounded-xl font-bold shadow-lg transition duration-300 border-b-4 border-green-500">
+                Presupuesto<br><span id="totalPresupuesto" class="text-2xl mt-1 block">0</span>
+            </div>
+            
+            <div class="card bg-card-gastos dark:bg-red-900/50 p-4 rounded-xl font-bold shadow-lg transition duration-300 border-b-4 border-red-500">
+                Gastos<br><span id="totalGastos" class="text-2xl mt-1 block">0</span>
+            </div>
+            
+            <div id="disponibleCard" class="card disponible bg-card-disponible dark:bg-blue-900/50 p-4 rounded-xl font-bold shadow-lg transition duration-300 border-b-4 border-primary-blue">
+                Disponible<br><span id="totalDisponible" class="text-2xl mt-1 block">0</span>
+            </div>
+        </div>
+
+        <h2 class="text-xl font-bold mt-8 mb-4 text-primary-blue dark:text-sky-400 border-b pb-2 border-gray-200 dark:border-gray-700">Lista de Gastos Registrados</h2>
+        <div class="lista-gastos space-y-3" id="listaGastos">
+            </div>
+
+    </div>
+
+    <footer class="text-center py-4 mt-8 bg-gray-200 dark:bg-gray-950 text-gray-600 dark:text-gray-400 border-t border-gray-300 dark:border-gray-700">
+        <p class="text-sm">&copy; 2025 Control de Presupuesto Mensual. Todos los derechos reservados.</p>
+        <p class="text-xs mt-1">Desarrollado con ❤️ por: <strong class="font-bold">THANNEY GARCIA GAVILAN</strong></p>
+    </footer>
+
+    <script src="scritp.js"></script>
+</body>
+</html>
